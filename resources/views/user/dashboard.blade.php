@@ -1,280 +1,306 @@
-@extends('layouts.user')
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-@section('title', 'Panic Button | Life Media')
+    <title>Life Media - IoT Test</title>
 
+    <script src="https://cdn.tailwindcss.com"></script>
 
-@section('content')
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
 
-<div class="min-h-screen max-w-md mx-auto bg-white shadow-xl">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
 
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
 
-    {{-- HEADER --}}
-    <header class="px-6 py-5 border-b
-                   flex justify-between items-center">
+        .panic-gradient {
+            background: linear-gradient(135deg, #FF8A5B, #E75C7B);
+        }
 
-        <div class="flex items-center gap-3">
+        .pulse {
+            animation: pulse 2s infinite;
+        }
 
-            <div class="w-10 h-10 rounded-full panic-gradient"></div>
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255,138,91,.6);
+            }
+            70% {
+                box-shadow: 0 0 0 30px rgba(255,138,91,0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(255,138,91,0);
+            }
+        }
+    </style>
+</head>
 
-            <div>
+<body class="bg-[#F5F7FA] min-h-screen">
 
-                <div class="font-bold">
-                    Life Media
-                </div>
+<!-- Navbar -->
+<nav class="h-16 bg-white border-b flex items-center justify-between px-8">
 
-                <div class="text-[10px] text-gray-400">
-                    Panic Button
+    <div class="flex items-center gap-3">
 
-                </div>
+        <div class="w-9 h-9 rounded-full panic-gradient"></div>
 
+        <div>
+            <div class="font-bold text-xl text-[#2F2F2F]">
+                Life Media
             </div>
 
-        </div>
-
-
-        <button>
-
-            <span class="material-symbols-outlined">
-                notifications
-            </span>
-
-        </button>
-
-    </header>
-
-
-    <main class="px-6 py-8">
-
-
-        <div class="text-center">
-
-            <p class="text-gray-500">
-                Halo, Budi 👋
-            </p>
-
-            <h1 class="text-2xl font-bold mt-1">
-                Panic Button
-            </h1>
-
-        </div>
-
-
-        {{-- DEVICE --}}
-        <div class="mt-6 bg-green-50 border
-                    border-green-200 rounded-2xl p-4
-                    flex items-center justify-between">
-
-            <div>
-
-                <p class="text-xs text-gray-500">
-                    Device Status
-                </p>
-
-                <p class="font-bold text-green-600">
-                    ● Online
-                </p>
-
+            <div class="text-xs text-gray-500">
+                Panic Button Portal
             </div>
-
-
-            <span class="material-symbols-outlined
-                         text-green-500 text-3xl">
-
-                check_circle
-
-            </span>
-
         </div>
 
+    </div>
 
-        {{-- PANIC BUTTON --}}
-        <div class="flex justify-center py-14">
+    <div class="flex items-center gap-4">
 
-            <form method="POST" action="{{ route('iot.on') }}">
+        <span class="material-symbols-outlined text-gray-600">
+            notifications
+        </span>
 
-                @csrf
+        <div class="w-9 h-9 rounded-full bg-gray-200"></div>
 
-                <button
-                    type="submit"
-                    class="w-64 h-64 rounded-full
-                           panic-gradient
-                           text-white
-                           panic-shadow
-                           border-8 border-white
-                           flex flex-col
-                           items-center
-                           justify-center
-                           active:scale-95
-                           transition">
+    </div>
 
-                    <span
-                        class="material-symbols-outlined text-6xl">
+</nav>
 
+
+<!-- Content -->
+<main class="max-w-5xl mx-auto px-6 py-12">
+
+    <div class="text-center">
+
+        <h1 class="text-3xl font-bold text-[#2F2F2F]">
+            IoT Panic Button Test
+        </h1>
+
+        <p class="text-gray-500 mt-2">
+            Kontrol perangkat IoT Panic Button secara real-time
+        </p>
+
+    </div>
+
+
+    <!-- Panic Button -->
+    <div class="flex justify-center mt-12">
+
+        <div class="relative pulse rounded-full">
+
+            <div class="w-72 h-72 rounded-full panic-gradient flex items-center justify-center shadow-2xl border-4 border-white">
+
+                <div class="text-center text-white">
+
+                    <span class="material-symbols-outlined text-6xl">
                         emergency
-
                     </span>
 
-                    <span class="text-4xl font-black mt-2">
+                    <div class="text-4xl font-black tracking-widest mt-2">
                         PANIC
-                    </span>
-
-                    <span class="text-xs mt-2">
-                        Tekan jika darurat
-                    </span>
-
-                </button>
-
-            </form>
-
-        </div>
-
-
-        {{-- STATUS --}}
-        <div class="bg-gray-50 rounded-2xl p-5">
-
-            <h2 class="font-semibold">
-                Status Penanganan
-            </h2>
-
-            <div class="flex gap-3 mt-4">
-
-                <span class="material-symbols-outlined
-                             text-green-500">
-
-                    check_circle
-
-                </span>
-
-                <div>
-
-                    <p class="font-medium">
-                        Tidak ada panic aktif
-                    </p>
-
-                    <p class="text-xs text-gray-400">
-                        Anda dalam kondisi aman.
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        {{-- HISTORY --}}
-        <div class="mt-6">
-
-            <div class="flex justify-between">
-
-                <h2 class="font-semibold">
-                    Riwayat Panic
-                </h2>
-
-                <a class="text-xs text-pink-500">
-                    Lihat Semua
-                </a>
-
-            </div>
-
-
-            <div class="mt-4 space-y-3">
-
-
-                <div class="border rounded-xl p-4
-                            flex justify-between">
-
-                    <div>
-
-                        <p class="font-medium">
-                            Panic Button
-                        </p>
-
-                        <p class="text-xs text-gray-400">
-                            02 Mei 2026 • 14:20
-                        </p>
-
                     </div>
 
-                    <span class="text-xs bg-green-100
-                                 text-green-600
-                                 px-3 py-1 rounded-full h-fit">
-
-                        Selesai
-
-                    </span>
+                    <div class="text-sm mt-2 opacity-90">
+                        IoT Device Control
+                    </div>
 
                 </div>
-
 
             </div>
 
         </div>
 
-    </main>
+    </div>
 
 
-    {{-- BOTTOM NAV --}}
-    <nav class="fixed bottom-0
-                max-w-md w-full
-                bg-white border-t
-                flex justify-around py-3">
+    <!-- Status -->
+    <div class="grid md:grid-cols-2 gap-6 mt-12">
 
-        <a class="text-pink-500 text-center">
+        <div class="bg-white rounded-2xl p-6 shadow-sm border">
 
-            <span class="material-symbols-outlined">
-                home
+            <div class="text-xs uppercase font-bold text-gray-500">
+                Status Perangkat
+            </div>
+
+            <div class="flex items-center justify-between mt-6">
+
+                <div class="flex items-center gap-3">
+
+                    @if($status)
+
+                        <div class="w-4 h-4 rounded-full bg-green-500"></div>
+
+                        <span class="text-xl font-semibold">
+                            Device ON
+                        </span>
+
+                    @else
+
+                        <div class="w-4 h-4 rounded-full bg-red-500"></div>
+
+                        <span class="text-xl font-semibold">
+                            Device OFF
+                        </span>
+
+                    @endif
+
+                </div>
+
+                <span class="text-sm text-gray-500">
+                    Real-time
+                </span>
+
+            </div>
+
+            <div class="border-t mt-6 pt-4 text-sm text-gray-500 flex justify-between">
+
+                <span>Connection</span>
+
+                <span class="text-green-600 font-medium">
+                    Connected
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- Control -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border">
+
+            <div class="text-xs uppercase font-bold text-gray-500">
+                Kontrol IoT
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 mt-6">
+
+                <form method="POST" action="{{ route('iot.on') }}">
+
+                    @csrf
+
+                    <button
+                        class="w-full py-4 rounded-xl bg-green-500 hover:bg-green-600 text-white font-bold transition">
+
+                        <span class="material-symbols-outlined align-middle mr-1">
+                            power
+                        </span>
+
+                        NYALAKAN
+
+                    </button>
+
+                </form>
+
+
+                <form method="POST" action="{{ route('iot.off') }}">
+
+                    @csrf
+
+                    <button
+                        class="w-full py-4 rounded-xl bg-red-500 hover:bg-red-600 text-white font-bold transition">
+
+                        <span class="material-symbols-outlined align-middle mr-1">
+                            power_off
+                        </span>
+
+                        MATIKAN
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Device Information -->
+    <div class="bg-white rounded-2xl p-6 shadow-sm border mt-6">
+
+        <div class="flex justify-between items-center">
+
+            <h2 class="font-semibold text-lg">
+                Informasi Perangkat
+            </h2>
+
+            <span class="text-xs text-gray-500">
+                IoT Test
             </span>
 
-            <p class="text-[10px]">
-                Beranda
-            </p>
+        </div>
 
-        </a>
+        <div class="grid md:grid-cols-3 gap-6 mt-6 text-sm">
+
+            <div>
+
+                <div class="text-gray-500">
+                    Device ID
+                </div>
+
+                <div class="font-semibold mt-1">
+                    PB-TEST-001
+                </div>
+
+            </div>
+
+            <div>
+
+                <div class="text-gray-500">
+                    Status
+                </div>
+
+                <div class="font-semibold mt-1">
+
+                    @if($status)
+
+                        <span class="text-green-600">
+                            Online / ON
+                        </span>
+
+                    @else
+
+                        <span class="text-red-600">
+                            Offline / OFF
+                        </span>
+
+                    @endif
+
+                </div>
+
+            </div>
+
+            <div>
+
+                <div class="text-gray-500">
+                    Last Update
+                </div>
+
+                <div class="font-semibold mt-1">
+                    Baru saja
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
 
 
-        <a class="text-gray-400 text-center">
+<footer class="text-center text-xs text-gray-500 py-6">
 
-            <span class="material-symbols-outlined">
-                history
-            </span>
+    © {{ date('Y') }} Life Media. Panic Button Management System.
 
-            <p class="text-[10px]">
-                Riwayat
-            </p>
+</footer>
 
-        </a>
-
-
-        <a
-            href="{{ route('user.tracking') }}"
-            class="text-gray-400 text-center">
-
-            <span class="material-symbols-outlined">
-                location_on
-            </span>
-
-            <p class="text-[10px]">
-                Tracking
-            </p>
-
-        </a>
-
-
-        <a class="text-gray-400 text-center">
-
-            <span class="material-symbols-outlined">
-                person
-            </span>
-
-            <p class="text-[10px]">
-                Profile
-            </p>
-
-        </a>
-
-    </nav>
-
-</div>
-
-@endsection
+</body>
+</html>
