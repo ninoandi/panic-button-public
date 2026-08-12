@@ -1,229 +1,101 @@
-@extends('layouts.admin')
+@extends('layouts.app')
 
-@section('title', 'Panic Monitoring | Life Media')
-
+@section('title', 'Monitoring Panic')
 
 @section('content')
 
-<div class="lg:ml-64">
+    <h1>Monitoring Panic</h1>
 
+    <p>
+        Daftar laporan keadaan darurat yang masuk ke sistem.
+    </p>
 
-    <div class="flex flex-col md:flex-row
-                md:items-center md:justify-between mb-6">
+    <hr>
 
+    @if (session('success'))
         <div>
-
-            <h1 class="text-2xl font-bold">
-                Panic Monitoring
-            </h1>
-
-            <p class="text-gray-500">
-                Monitoring laporan panic secara real-time.
-            </p>
-
+            {{ session('success') }}
         </div>
+    @endif
 
 
-        <div class="mt-4 md:mt-0">
+    @if ($reports->count() > 0)
 
-            <span class="px-4 py-2 rounded-full
-                         bg-red-100 text-red-600
-                         text-sm font-semibold">
+        <table border="1" cellpadding="10" cellspacing="0" width="100%">
 
-                🔴 1 Panic Aktif
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Pelapor</th>
+                    <th>Jenis Kejadian</th>
+                    <th>Tingkat Darurat</th>
+                    <th>Prioritas</th>
+                    <th>Status</th>
+                    <th>Waktu</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
 
-            </span>
+            <tbody>
 
-        </div>
-
-    </div>
-
-
-    <div class="bg-white border rounded-2xl overflow-hidden">
-
-
-        <div class="p-5 border-b flex justify-between">
-
-            <input
-                type="text"
-                placeholder="Cari pengguna..."
-                class="border rounded-xl px-4 py-2 text-sm">
-
-            <button class="border rounded-xl px-4 py-2 text-sm">
-                Filter
-            </button>
-
-        </div>
-
-
-        <div class="overflow-x-auto">
-
-            <table class="w-full text-sm">
-
-                <thead class="bg-gray-50">
+                @foreach ($reports as $report)
 
                     <tr>
 
-                        <th class="text-left p-4">
-                            No
-                        </th>
-
-                        <th class="text-left p-4">
-                            Pengguna
-                        </th>
-
-                        <th class="text-left p-4">
-                            Device
-                        </th>
-
-                        <th class="text-left p-4">
-                            Lokasi
-                        </th>
-
-                        <th class="text-left p-4">
-                            Waktu
-                        </th>
-
-                        <th class="text-left p-4">
-                            Status
-                        </th>
-
-                        <th class="text-left p-4">
-                            Prioritas
-                        </th>
-
-                        <th class="text-left p-4">
-                            Action
-                        </th>
-
-                    </tr>
-
-                </thead>
-
-
-                <tbody class="divide-y">
-
-
-                    <tr>
-
-                        <td class="p-4">
-                            1
+                        <td>
+                            {{ $loop->iteration }}
                         </td>
 
-                        <td class="p-4 font-semibold">
-                            Budi Santoso
+                        <td>
+                            {{ $report->user?->name ?? '-' }}
                         </td>
 
-                        <td class="p-4">
-                            PB-001
+                        <td>
+                            {{ $report->incident_type }}
                         </td>
 
-                        <td class="p-4">
-                            Gedung A
+                        <td>
+                            {{ ucfirst($report->emergency_level) }}
                         </td>
 
-                        <td class="p-4">
-                            14:20:15
+                        <td>
+                            {{ ucfirst($report->priority) }}
                         </td>
 
-                        <td class="p-4">
-
-                            <span class="bg-red-100 text-red-600
-                                         px-3 py-1 rounded-full text-xs">
-
-                                Aktif
-
-                            </span>
-
+                        <td>
+                            {{ ucfirst($report->status) }}
                         </td>
 
-                        <td class="p-4">
-
-                            <span class="bg-red-100 text-red-600
-                                         px-3 py-1 rounded-full text-xs">
-
-                                High
-
-                            </span>
-
+                        <td>
+                            {{ $report->reported_at?->format('d-m-Y H:i') }}
                         </td>
 
-                        <td class="p-4">
+                        <td>
 
-                            <a
-                                href="{{ route('admin.panic.detail') }}"
-                                class="text-pink-500 font-semibold">
-
+                            <a href="{{ route('admin.panic.show', $report) }}">
                                 Detail
-
                             </a>
 
                         </td>
 
                     </tr>
 
+                @endforeach
 
-                    <tr>
+            </tbody>
 
-                        <td class="p-4">
-                            2
-                        </td>
+        </table>
 
-                        <td class="p-4 font-semibold">
-                            Siti Aminah
-                        </td>
+        <br>
 
-                        <td class="p-4">
-                            PB-012
-                        </td>
+        {{ $reports->links() }}
 
-                        <td class="p-4">
-                            Lobby Utama
-                        </td>
+    @else
 
-                        <td class="p-4">
-                            11:26:10
-                        </td>
+        <p>
+            Belum ada laporan panic.
+        </p>
 
-                        <td class="p-4">
-
-                            <span class="bg-green-100 text-green-600
-                                         px-3 py-1 rounded-full text-xs">
-
-                                Selesai
-
-                            </span>
-
-                        </td>
-
-                        <td class="p-4">
-
-                            Medium
-
-                        </td>
-
-                        <td class="p-4">
-
-                            <a
-                                href="#"
-                                class="text-pink-500 font-semibold">
-
-                                Detail
-
-                            </a>
-
-                        </td>
-
-                    </tr>
-
-                </tbody>
-
-            </table>
-
-        </div>
-
-    </div>
-
-</div>
+    @endif
 
 @endsection

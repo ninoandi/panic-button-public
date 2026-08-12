@@ -4,9 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\HasOne;
+use App\Models\User;
 
 class PanicReport extends Model
 {
@@ -26,27 +24,17 @@ class PanicReport extends Model
         'reported_at',
     ];
 
-    protected $casts = [
-        'latitude' => 'decimal:7',
-        'longitude' => 'decimal:7',
-        'reported_at' => 'datetime',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'latitude' => 'decimal:7',
+            'longitude' => 'decimal:7',
+            'reported_at' => 'datetime',
+        ];
+    }
 
-    /**
-     * User yang membuat laporan panic.
-     */
-    public function user(): BelongsTo
+    public function user()
     {
         return $this->belongsTo(User::class);
     }
-
-    public function logs(): HasMany
-{
-    return $this->hasMany(PanicLog::class);
-}
-public function currentAssignment(): HasOne
-{
-    return $this->hasOne(PanicAssignment::class)
-                ->latestOfMany();
-}
 }

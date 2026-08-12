@@ -73,4 +73,9 @@ public function isUser(): bool
 {
     return $this->role === 'user';
 }
+
+public function panicReports()
+{
+    return $this->hasMany(PanicReport::class);
+}
 }
