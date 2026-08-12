@@ -1,0 +1,328 @@
+th:nth-child(3),
+    td:nth-child(3) {
+      width: 360px;
+      max-width: 360px;
+      text-align: center;
+    }
+
+    th:nth-child(1),
+    td:nth-child(1) {
+      width: 70px;
+      max-width: 70px;
+      text-align: center;
+    }
+
+    th:nth-child(2),
+    td:nth-child(2) {
+      width: 85px;
+      max-width:85px;
+      text-align: center;
+    }
+
+    th:nth-child(6),
+    td:nth-child(6) {
+      width: 230px;
+      max-width:230px;
+      text-align: center;
+    }
+
+    th:nth-child(7),
+    td:nth-child(7) {
+      width: 170px;
+      max-width:170px;
+      text-align: center;
+    }
+
+    th:nth-child(4),
+    td:nth-child(4),
+    th:nth-child(5),
+    td:nth-child(5) {
+      width: 80px;
+      max-width: 80px;
+      text-align: center;
+    }
+
+    body {
+      font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #F9F5DA;
+      min-height: 100vh;
+      color: #333;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      text-align: center;
+      color: #000;
+      margin-bottom: 20px;
+      font-weight: 600;
+      font-size: 2rem;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .btn-back {
+      display: inline-block;
+      margin: 10px 0 20px;
+      padding: 10px 20px;
+      background: #fff;
+      color: #2575fc;
+      font-weight: 600;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .btn-back:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+      background: #f8f9ff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #ffffff;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    th {
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      color: #fff;
+      font-weight: 600;
+      padding: 16px 12px;
+      text-align: center;
+      text-transform: uppercase;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+    }
+
+    td {
+      padding: 14px 12px;
+      text-align: center;
+      border-bottom: 1px solid #eee;
+      color: #444;
+    }
+
+    tr {
+      transition: all 0.3s ease;
+    }
+
+    tr:hover {
+      background: #f0f8ff;
+      transform: scale(1.005);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    td a {
+      color: #007BFF;
+      font-weight: 500;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+
+    td a:hover {
+      background: #007BFF;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    /* Responsive Mode */
+    @media (max-width: 768px) {
+  body {
+    padding: 15px;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  table, thead, tbody, th, td, tr {
+    display: block;
+  }
+
+  thead {
+    display: none;
+  }
+
+  tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  tr {
+    background-color: #fff;
+    padding: 16px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  td {
+    border: none;
+    padding: 6px 10px;
+    flex: 1 1 45%; /* setiap kolom maksimal 2 item per baris */
+    min-width: 140px;
+    box-sizing: border-box;
+    background: #f9f9f9;
+    border-radius: 8px;
+    font-size: 15px;
+  }
+
+  td[data-label="Pesan"] {
+    flex: 1 1 100%; /* Pesan tetap satu baris penuh */
+  }
+
+  td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    display: block;
+    color: #2575fc;
+    margin-bottom: 4px;
+    font-size: 13px;
+  }
+
+  #paginationContainer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  #paginationContainer > span {
+    margin-bottom: 8px;
+  }
+
+  #paginationContainer > div {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  #paginationContainer button {
+    flex: 1 1 auto;
+    margin-left: 0;
+    padding: 10px;
+    font-size: 16px;
+  }
+}
+
+
+    #filterControls select,
+  #filterControls input {
+    font-family: inherit;
+    font-size: 14px;
+    transition: 0.3s ease;
+    outline: none;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+
+  #filterControls input#search {
+    background-color: #d7f2f0;
+    border: 1px solid #b0c4ff;
+  }
+
+  #filterControls input#search:focus {
+    border-color: #5b8def;
+    box-shadow: 0 0 0 2px rgba(91, 141, 239, 0.3);
+  }
+
+  #filterControls select {
+    background-color: #ffffff;
+    border: 1px solid #ccc;
+    padding-left: 34px; /* space for icon */
+    background-repeat: no-repeat;
+    background-position: 10px center;
+    background-size: 16px;
+  }
+
+  #statusFilter {
+    background-image: url('https://cdn.jsdelivr.net/gh/tabler/tabler-icons/icons/status-up.svg');
+  }
+
+  #priorityFilter {
+    background-image: url('https://cdn.jsdelivr.net/gh/tabler/tabler-icons/icons/flag.svg');
+  }
+
+  #sortOrder {
+    background-image: url('https://cdn.jsdelivr.net/gh/tabler/tabler-icons/icons/sort-descending.svg');
+  }
+
+  /* Optional hover/focus effect */
+  #filterControls select:hover,
+  #filterControls select:focus {
+    border-color: #5b8def;
+    box-shadow: 0 0 0 2px rgba(91, 141, 239, 0.2);
+  }
+
+  button {
+    background-color: #4CAF50; /* hijau segar */
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, opacity 0.3s ease;
+  }
+
+  button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: #ccc;
+    color: #666;
+  }
+
+  button:not(:disabled):hover {
+    background-color: #45a049;
+  }
+
+  span {
+    font-size: 16px;
+    color: #333;
+  }
+
+  @media (max-width: 768px) {
+  .container > div {
+    flex-direction: column;      /* ubah jadi kolom */
+    align-items: stretch;        /* biar child bisa rata sendiri */
+  }
+
+  .container > div > div {
+    flex: none !important;       /* matikan flex:1 biar tidak maksa lebar */
+    margin: 5px 0;               /* kasih jarak antar elemen */
+  }
+
+  .container > div > div:first-child {
+    text-align: left;            /* tombol kembali tetap kiri */
+    margin-bottom: 15px;
+  }
+
+  .container > div > div:nth-child(2) {
+    text-align: center;          /* tombol hapus tetap tengah */
+  }
+
+  .container > div > div:last-child {
+    display: none;               /* kolom kanan kosong disembunyikan di HP */
+  }
+
+  #clearAllBtn {
+    font-size: 13px;   /* lebih kecil dibanding desktop */
+  }
+}
